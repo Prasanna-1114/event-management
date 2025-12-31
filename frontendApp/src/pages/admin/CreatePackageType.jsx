@@ -28,6 +28,7 @@ export default function CreatePackageType() {
     setForm({
       packageSlug: "",
       name: "",
+      image:"",
       price: "",
       services: "",
       description: ""
@@ -118,7 +119,20 @@ export default function CreatePackageType() {
         />
         <br />
         </div>
-
+        <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Image Url
+            </label>
+        <input
+              type="text"
+              name="image"
+              value={form.image}
+              onChange={handleChange}
+              placeholder="https://example.com/image.jpg"
+              className="mt-1 w-full rounded-lg border py-3 px-4"
+            />
+        <br />
+        </div>
         <button type="submit" className="w-full bg-[#B87C4C] text-white font-medium py-3 rounded-lg transition">Create Package Type</button>
       </form>
     </div>

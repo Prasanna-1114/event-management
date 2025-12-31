@@ -17,6 +17,7 @@ import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 import Products from "./pages/public/Products";
 import Orders from "./pages/user/Orders";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 export default function App() {
   return (
     <>
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/admin/dashboard" element={<AdminPanel />} />
         <Route path="/register" element={<RegistrationForm />} />
+        <Route path="/dashboard" element={<AdminDashboard />} />
         <Route path="/bookings" element={<BookingForm />} />
         <Route path="/products" element={<Products />} />
         <Route path="/packages" element={<Packages />} />

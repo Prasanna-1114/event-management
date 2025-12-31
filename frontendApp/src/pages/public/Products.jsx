@@ -7,7 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 export default function EventAddons() {
   const { cart, addItem, increase, decrease } = useCart();
   const [data, setData] = useState([]);
-  const { isLoggedIn, isAdmin, requireLogin } = useAuth();
+  const { isLoggedIn, isAdmin, requireLogin, token } = useAuth();
   const navigate = useNavigate();
   /* ✅ MUST be defined before useEffect */
   const groupByCategory = (products = []) => {
@@ -132,7 +132,7 @@ export default function EventAddons() {
                       )}
 
                       {/* ADD / COUNTER */}
-                      {isLoggedIn && !isAdmin && (
+                      {!isAdmin && (
                         <div className="flex items-center border border-[#B87C4C] rounded-md h-8">
                           {cart[itemKey] ? (
                             <>
@@ -146,10 +146,7 @@ export default function EventAddons() {
                           ) : (
                             <button
                               onClick={() => {
-                                if (!requireLogin()) {
-                                  navigate("/login");
-                                  return;
-                              }
+                                
                                 addItem(item._id, {
                                   name: item.title,
                                   price: item.price,

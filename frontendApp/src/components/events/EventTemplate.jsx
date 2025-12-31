@@ -158,10 +158,6 @@ export default function EventTemplate({ event }) {
   const itemKey = event._id;
 
   const handleDirectBook = () => {
-    if (!requireLogin()) {
-      navigate("/login");
-      return;
-    }
     
     // Store package for direct booking (bypasses cart)
     localStorage.setItem("directBooking", JSON.stringify({
@@ -174,10 +170,6 @@ export default function EventTemplate({ event }) {
   };
 
   const handleAddToCart = () => {
-    if (!requireLogin()) {
-      navigate("/login");
-      return;
-    }
     addItem(event._id, {
       name: event.title,
       price: event.price,
